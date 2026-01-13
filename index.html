@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bienvenida · Seguridad Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#0e4f3a,#041d15 65%);
+  color:#eafff5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* fondo animado */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 25% 30%,rgba(0,255,170,.18),transparent 40%),
+    radial-gradient(circle at 75% 70%,rgba(0,180,120,.15),transparent 45%);
+  animation:fondo 16s linear infinite;
+  z-index:-1;
+}
+@keyframes fondo{
+  0%{background-position:0 0}
+  50%{background-position:120px 200px}
+  100%{background-position:0 0}
+}
+
+/* contenedor */
+.app{
+  width:100%;
+  max-width:880px;
+  padding:60px 40px;
+  text-align:center;
+}
+
+/* banner pequeño */
+.banner{
+  margin:0 auto 45px;
+  padding:26px 32px;
+  max-width:720px;
+  border-radius:28px;
+  background:linear-gradient(135deg,#00d084,#00a86b,#00d084);
+  background-size:300% 300%;
+  animation:verde 8s ease infinite;
+  position:relative;
+  overflow:hidden;
+}
+@keyframes verde{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.banner::before{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
+  animation:borde 3.5s linear infinite;
+}
+@keyframes borde{
+  from{transform:translateX(-100%)}
+  to{transform:translateX(100%)}
+}
+.banner h1{
+  position:relative;
+  z-index:1;
+  color:#033b2a;
+  letter-spacing:2px;
+  font-size:28px;
+}
+
+/* pregunta */
+.pregunta h2{
+  font-size:36px;
+  font-weight:400;
+  margin-bottom:20px;
+}
+.pregunta p{
+  max-width:760px;
+  margin:0 auto 35px;
+  font-size:18px;
+  line-height:1.9;
+  color:#c7ffe8;
+}
+
+/* input */
+input{
+  width:70%;
+  max-width:420px;
+  padding:16px 20px;
+  border-radius:40px;
+  border:none;
+  outline:none;
+  font-size:18px;
+  text-align:center;
+  background:rgba(255,255,255,.15);
+  color:#fff;
+}
+
+/* bienvenida */
+.bienvenida{
+  display:none;
+  animation:aparecer .6s ease;
+}
+@keyframes aparecer{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.bienvenida h3{
+  font-size:40px;
+  margin-bottom:25px;
+}
+.bienvenida p{
+  max-width:800px;
+  margin:0 auto;
+  font-size:18px;
+  line-height:1.9;
+  color:#d6fff1;
+}
+.contador{
+  margin-top:30px;
+  font-size:20px;
+  color:#7dffcb;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- PANTALLA 1 -->
+  <div id="pantalla1">
+    <div class="banner">
+      <h1>SEGURIDAD DIGITAL Y USO RESPONSABLE</h1>
+    </div>
+
+    <div class="pregunta">
+      <h2>Antes de comenzar… ¿cómo te llamas?</h2>
+      <p>
+        Este sitio fue creado para ayudarte a comprender los riesgos, responsabilidades
+        y buenas prácticas del uso de Internet y las redes sociales. El contenido ha sido
+        desarrollado con un enfoque educativo, claro y realista.
+      </p>
+      <input id="nombre" placeholder="Escribe tu nombre y presiona Enter">
+    </div>
+  </div>
+
+  <!-- PANTALLA 2 -->
+  <div class="bienvenida" id="pantalla2">
+    <h3 id="saludo"></h3>
+    <p>
+      Gracias por ingresar. A continuación accederás a un sitio educativo diseñado
+      para fortalecer tu criterio digital, ayudarte a identificar peligros reales
+      en el entorno virtual y fomentar un uso consciente, seguro y responsable
+      de la tecnología.
+    </p>
+    <div class="contador">
+      Accediendo al contenido en <span id="tiempo">5</span> segundos…
+    </div>
+  </div>
+
+</div>
+
+<script>
+function iniciar(){
+  const nombre=document.getElementById("nombre").value.trim();
+  if(nombre==="")return;
+
+  localStorage.setItem("usuario",nombre);
+  document.getElementById("saludo").textContent=`Bienvenido, ${nombre}`;
+
+  document.getElementById("pantalla1").style.display="none";
+  document.getElementById("pantalla2").style.display="block";
+
+  let t=5;
+  const span=document.getElementById("tiempo");
+  const i=setInterval(()=>{
+    t--;
+    span.textContent=t;
+    if(t===0){
+      clearInterval(i);
+      window.location.href="inicio.html";
+    }
+  },1000);
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter") iniciar();
+});
+</script>
+
+</body>
+</html>
